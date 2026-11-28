@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мій LinkHub</title>
+
+  <!-- Tabler Icons Webfont -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .linkhub {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      background-color: #334155;
+      border-color: #64748b;
+      transform: translateY(-2px);
+    }
+
+    /* Розмір і колір іконок Tabler */
+    .link-card .ti {
+      font-size: 24px;
+      color: #38bdf8;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card .ti-mail {
+      color: #fbbf24;
+    }
+
+    .link-card .ti-brand-instagram {
+      color: #f43f5e;
+    }
+
+    .link-card:hover .ti {
+      transform: scale(1.12);
+    }
+
+    .status-msg {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #fbbf24;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="linkhub">
+    <h1>Мій LinkHub</h1>
+    <p class="subtitle">Усі мої важливі контакти та соцмережі в одному місці</p>
+
+    <div class="links">
+      <a href="#profile" class="link-card">
+        <i class="ti ti-user"></i>
+        <span>Про мене</span>
+      </a>
+
+      <a href="mailto:example@gmail.com" class="link-card">
+        <i class="ti ti-mail"></i>
+        <span>Написати на пошту</span>
+      </a>
+
+      <a href="https://instagram.com" class="link-card">
+        <i class="ti ti-brand-instagram"></i>
+        <span>Instagram</span>
+      </a>
+    </div>
+
+    <p id="status" class="status-msg"></p>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById('status');
+
+    document.querySelectorAll('.link-card').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const label = link.querySelector('span').textContent.trim();
+        statusEl.textContent = `Перехід заблоковано: "${label}"`;
+      });
+    });
+  </script>
+</body>
+</html>
